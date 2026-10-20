@@ -1,0 +1,8 @@
+{
+  "name": "shukatsu-radar",
+  "version": "0.2.0",
+  "description": "Job-hunting copilot for Japan's new-grad market (就活): finds internships and 本選考 openings, tracks deadlines, researches companies, drafts ES, and tracks applications.",
+  "author": { "name": "ushi02" },
+  "license": "MIT",
+  "keywords": ["shukatsu", "就活", "internship", "japan", "job-search"]
+}

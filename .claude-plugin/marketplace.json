@@ -1,0 +1,11 @@
+{
+  "name": "shukatsu-radar",
+  "owner": { "name": "ushi02" },
+  "plugins": [
+    {
+      "name": "shukatsu-radar",
+      "source": "./",
+      "description": "Job-hunting copilot for Japan's new-grad market (就活)."
+    }
+  ]
+}

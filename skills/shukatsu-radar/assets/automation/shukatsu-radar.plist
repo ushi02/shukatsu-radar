@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- macOS launchd job. Copy to ~/Library/LaunchAgents/com.<you>.shukatsu-radar.plist, fill in the paths, then:
+     launchctl load ~/Library/LaunchAgents/com.<you>.shukatsu-radar.plist -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.example.shukatsu-radar</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/zsh</string>
+        <string>/path/to/your/job-hunting-folder/.radar/daily_search.sh</string>
+    </array>
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>9</integer>
+        <key>Minute</key>
+        <integer>5</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/path/to/your/job-hunting-folder/.radar/launchd.log</string>
+    <key>StandardErrorPath</key>
+    <string>/path/to/your/job-hunting-folder/.radar/launchd.log</string>
+    <key>RunAtLoad</key>
+    <false/>
+</dict>
+</plist>
