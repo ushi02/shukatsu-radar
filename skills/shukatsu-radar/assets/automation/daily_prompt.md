@@ -12,5 +12,5 @@ Use the shukatsu-radar skill in **Daily mode**:
 5. Deadline radar: put items due within 3 days in the notification.
 6. Append `<date> <time> new=<N> due3d=<M>` to the run log.
 7. If N > 0 or M > 0, send a notification (macOS: `osascript`, title "shukatsu-radar", no quotes in the message).
-8. Don't edit `applications.md`. Don't make anything up.
+8. Don't make anything up.
 <!-- Add watch-specific notes below, e.g. a page that can't be fetched and must be watched via WebSearch. -->

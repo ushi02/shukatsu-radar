@@ -5,7 +5,7 @@
     {
       "name": "shukatsu-radar",
       "source": "./",
-      "description": "Job-hunting copilot for Japan's new-grad market (就活)."
+      "description": "Finds internship and 本選考 openings in Japan's new-grad market (就活)."
     }
   ]
 }

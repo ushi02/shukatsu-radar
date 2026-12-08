@@ -1,22 +1,20 @@
 # shukatsu-radar
 
-A [Claude Code](https://claude.com/claude-code) skill for job hunting in Japan's new-grad market (就活 / 新卒 / インターン).
+A [Claude Code](https://claude.com/claude-code) skill that finds openings in Japan's new-grad market (就活 / 新卒 / インターン).
 
-The biggest risk in 就活 is **missing openings you never saw**. shukatsu-radar sweeps the places where openings get posted, filters them by your graduation year and target roles, and keeps a deadline radar. Company research, ES writing and application tracking build on top of that.
+The biggest risk in 就活 is **missing openings you never saw**. shukatsu-radar does one thing: it sweeps the places where openings get posted, filters them by your graduation year and target roles, drops dead links and expired rows, and keeps a deadline radar. It doesn't research companies, write ES or track applications.
 
 ## What it does
 
 | Ask | What happens |
 |---|---|
-| "find internships" · "冬インターン" · "what's open now" | Sweeps 魔法のスプレッドシート, 外資就活, LabBase, Avalon, 理系ナビ and others; filters by 卒 year, role and company type; dedupes; writes a dated section to `openings_feed.md` |
-| "any deadlines coming up?" | Deadline radar across the feed and your applications: 🔴 ≤3 days · 🟡 ≤7 · ⚪ ≤30 |
-| "research Mercari" | A company note with the new-grad route, conditions, visa, tech, and the company's own values quoted for your ES |
-| "write my ES for X" | Picks stories from your story bank, drafts in business Japanese, checks the character limit and consistency with earlier ES |
-| "add X" · "X moved to 一次面接" | Updates `applications.md` and the company's timeline |
+| "find internships" · "冬インターン" · "what's open now" | Sweeps 魔法のスプレッドシート, 外資就活, LabBase, Avalon, 理系ナビ and others; filters by 卒 year, role and company type; dedupes; checks every link; inserts the rows into `openings_feed.md` (インターン / 本選考, sorted by deadline) |
+| "any deadlines coming up?" | Deadline radar over the feed: 🔴 ≤3 days · 🟡 ≤7 · ⚪ ≤30 |
+| "check my watchlist" · "Mercari の新卒募集ある?" | Checks the watchlist companies' official pages and their rows in the aggregators |
 | Paste an email from a 就活 agent | Extracts the openings (including 非公開ルート), dedupes, adds them to the feed |
-| Daily (optional) | An unattended run that reports only new items and sends a desktop notification for deadlines within 3 days |
+| Daily (optional) | An unattended run that prunes expired and dead rows, adds only new items, and sends a desktop notification for deadlines within 3 days |
 
-On first use it asks a few questions (graduation year, roles, company types, Japanese level, visa…) and writes `profile.md`. Every later module reads it.
+On first use it asks a few questions (graduation year, roles, company types, Japanese level, visa…) and writes `profile.md`. Every sweep reads it.
 
 ## Install
 
@@ -37,7 +35,7 @@ cp -R shukatsu-radar/skills/shukatsu-radar <your-job-folder>/.claude/skills/   #
 
 Then open your job-hunting folder in Claude Code and say "find internships" (or 找实习 / インターン探して).
 
-Requirements: Claude Code with WebSearch/WebFetch, and Python 3.8+ (standard library only) for the Notion fetcher.
+Requirements: Claude Code with WebSearch/WebFetch, and Python 3.8+ (standard library only) for the helper scripts.
 
 ## Your workspace
 
@@ -45,10 +43,7 @@ The skill works in whatever folder you run Claude Code from. It creates these as
 
 ```
 profile.md          who you are + radar settings
-openings_feed.md    discovered openings, one dated section per sweep
-applications.md     what you decided to pursue
-companies/          one note per company
-es/                 story bank + per-company ES
+openings_feed.md    open openings: インターン and 本選考, sorted by deadline
 .radar/             dedupe keys, run log, daily-run files
 ```
 
@@ -74,6 +69,15 @@ python3 -I skills/shukatsu-radar/scripts/fetch_notion_db.py "<notion.site URL>" 
 ```
 
 It skips untitled rows and columns that aren't in the schema. In 2026, a row in the shared sheet contained one applicant's personal data in hidden columns.
+
+## The link checker
+
+Aggregators keep closed postings for months. [`check_links.py`](skills/shukatsu-radar/scripts/check_links.py) labels each link `ok` · `closed` (soft 404) · `partial` (some rounds closed) · `dead` (404 or bounced to the site top) · `unknown` (blocked, JS-only), and every sweep runs it before a row goes into the feed:
+
+```bash
+python3 -I skills/shukatsu-radar/scripts/check_links.py <url> [<url> ...]
+python3 -I skills/shukatsu-radar/scripts/check_links.py --md openings_feed.md --only-bad
+```
 
 Tests: `python3 -m unittest discover tests`
 

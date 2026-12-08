@@ -89,11 +89,11 @@ Same as Sweep, with these changes:
 - Run the **deadline radar** and include items due within 3 days in the notification.
 - Append to `.radar/run_log.txt`: `<date> <time> new=<N> due3d=<M>`.
 - If N > 0 or M > 0, send a desktop notification. On macOS, use `osascript -e 'display notification "<msg>" with title "shukatsu-radar"'` and strip quotes from the message.
-- Don't touch `applications.md`. Keep the chat output to a short log line.
+- Keep the chat output to a short log line.
 
 ## Deadline radar
 
-Collect every future deadline from `openings_feed.md` (rows that haven't been struck through or marked 済/skip) and from `applications.md` (status 待投递 / not yet submitted). Sort them and show:
+Collect every future deadline from `openings_feed.md`, skipping rows the user struck through or marked 済 / skip / 応募済. If the workspace keeps its own list of applications with deadlines, include its not-yet-submitted rows too, but don't edit that file. Sort them and show:
 - 🔴 ≤ 3 days · 🟡 ≤ 7 days · ⚪ ≤ 30 days
 - For multi-phase programs (第1期/第2期), show the next phase only.
 
@@ -103,7 +103,3 @@ Collect every future deadline from `openings_feed.md` (rows that haven't been st
 2. Agent emails often include **ES/面接 slots or 特別選考 routes** that aren't public. Mark those `agent:<name> (非公開ルート)`, because they're high value.
 3. Filter, dedupe and append to the feed as in a Sweep, with source `agent:<name>`.
 4. Skip pure marketing (seminars on 就活 itself, 自己分析 workshops) unless the user asks for them.
-
-## After discovery
-
-Ask whether the user wants to promote any items to `applications.md`; see tracking.md. Don't promote anything automatically.

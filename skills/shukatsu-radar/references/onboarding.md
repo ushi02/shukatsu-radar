@@ -1,11 +1,11 @@
 # Onboarding (first run)
 
-Goal: produce `profile.md` in the workspace root. Keep it quick: one or two rounds of multiple-choice questions, then a short free-text step.
+Goal: produce `profile.md` in the workspace root, so every sweep knows what to look for. Keep it quick: one or two rounds of multiple-choice questions, then a short free-text step.
 
 ## How to ask
 
 - In Claude Code, use the **AskUserQuestion** tool: up to 4 questions per call, so use 2 calls. Elsewhere, ask in chat as a numbered list with lettered options.
-- Before asking, scan the workspace. Existing trackers, ES files, resumes or notes may already answer some questions. Pre-select those answers as "(Recommended)" options and say what you inferred.
+- Before asking, scan the workspace. An existing feed, tracker or résumé may already answer some questions. Pre-select those answers as "(Recommended)" options and say what you inferred.
 - Ask in the language the user is writing in.
 
 ## Round 1
@@ -58,7 +58,7 @@ Use this template. Fill it in, then show the user a 5-line summary and ask wheth
 - daily_search: off | on
 
 ## File map
-(only when the workspace uses non-default names, e.g. `es/` → `ES/`, `.radar/seen.txt` → `.automation/seen_urls.txt`)
+(only when the workspace uses non-default names, e.g. `.radar/seen.txt` → `.automation/seen_urls.txt`)
 
 ## Notes
 (anything the user wants Claude to keep in mind: priorities, deal-breakers)
@@ -76,4 +76,4 @@ Explain each enabled module briefly. **Don't install anything without confirmati
 - **Gmail import:** check whether a Gmail tool or connector is available in this session. If it isn't, fall back to "paste the email". Ask for sender filters (agent domains).
 - **X monitoring:** point the user to https://github.com/Panniantong/Agent-Reach and state the risk plainly. It uses the user's X cookies (`auth_token`, `ct0`) to call X's web endpoints, which can get the account suspended. Recommend a secondary account. Only use it once `agent-reach doctor` shows Twitter as OK.
 
-Finally, if the workspace has none of the default files, create empty `openings_feed.md` and `applications.md` with headers (see `discovery.md` and `tracking.md`).
+Finally, if the workspace has no `openings_feed.md`, create it with the empty tables from discovery.md's Feed format.
