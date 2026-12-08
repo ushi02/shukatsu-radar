@@ -37,21 +37,42 @@ Read `sources.md` alongside this file for how to access each source.
 
 ## Feed format (`openings_feed.md`)
 
-Append a section per sweep; don't rewrite old sections:
+**Check every link before it goes in.** Aggregators keep closed postings for months, and a 404 in the feed wastes the user's time:
+
+```
+python3 -I <skill>/scripts/check_links.py <url> [<url> ...]      # new links
+python3 -I <skill>/scripts/check_links.py --md openings_feed.md --only-bad   # whole feed
+```
+
+- `dead` (404/410, bounced to the site top) or `closed` (page says the posting is closed): don't add it. If the row is already in the feed, remove that link, and remove the row if no link is left.
+- `partial`: the page has "受付終了" wording somewhere, often only for past sessions. Read the snippet; keep the row if the round you list is still open, and name that round in the notes.
+- `unknown` (403, JS-only page, login wall): look at it another way (WebFetch, browser) or keep it with ⚠.
+- A deadline before today means expired: don't add it, and delete such rows on every run.
+
+Keep two parts, **インターン** and **本選考**, each with a table sorted by deadline and a table for 通年 / no deadline. Insert new rows in place rather than appending dated sections. Split a row that mixes both kinds into one row per part:
 
 ```markdown
-## <YYYY-MM-DD> <mode/topic, e.g. 冬インターン sweep>
+# インターン
+## インターン · 有截止日期
+| 截止 | 公司 | 项目 | 类型 | 备注 |
+|---|---|---|---|---|
+| 11/24 | 日立製作所 | [冬季インターン Bコース](url) | インターン | 1–2月・2週間… |
+## インターン · 通年 / 没写截止日期
+| 公司 | 项目 | 类型 | 备注 |
 
-| 締切 | 公司 | 项目 | 类型 | 时间/地点 | 备注 | 来源 |
-|---|---|---|---|---|---|---|
-| 10/25 | 日立製作所 | [冬季インターン Bコース](url) | インターン | 1–2月・2週間 | SE/研究開発テーマ… | 外資就活 ✔official |
+# 本選考
+## 本選考 · 有截止日期
+| 截止 | 公司 | 项目 | 备注 |
+## 本選考 · 通年 / 没写截止日期
+| 公司 | 项目 | 备注 |
 ```
 
 - Column headers and notes are in the record language. Replace `|` inside cells with `/`.
-- 类型 values: `インターン` · `就業型インターン` · `本選考` · `早期選考` · `イベント`.
-- 来源 values: `magic` · `外資就活` · `LabBase` · `official` · `agent:<name>` · `X`. Add ✔ if you verified on the official page.
+- インターン 类型 values: `インターン` · `就業型インターン` · `ハッカソン`. Put `早期選考` with 本選考; put `イベント` with インターン only when it is a selection route.
+- Mark watchlist companies (e.g. ⭐) in the company cell instead of keeping a separate table.
+- Note the source in the notes when it isn't the official page (`外資就活`, `magic`, `agent:<name>`), and write `未確認` when you couldn't verify the deadline on the official page.
 
-If the user already has a different feed layout, adapt to it rather than imposing this one.
+If the user already has a different feed layout, adapt to it, but keep the link check and the expiry pruning.
 
 ## Daily mode (non-interactive)
 
@@ -64,6 +85,7 @@ Nobody is watching, so every permission prompt is a dead end. Setup lives in `as
 Same as Sweep, with these changes:
 - Report only rows whose dedupe key is not in the seen file.
 - Also run **Watch** for the watchlist companies.
+- Prune the feed (expired rows, then `check_links.py --md openings_feed.md --only-bad`) before adding new rows.
 - Run the **deadline radar** and include items due within 3 days in the notification.
 - Append to `.radar/run_log.txt`: `<date> <time> new=<N> due3d=<M>`.
 - If N > 0 or M > 0, send a desktop notification. On macOS, use `osascript -e 'display notification "<msg>" with title "shukatsu-radar"'` and strip quotes from the message.
