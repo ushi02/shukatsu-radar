@@ -35,7 +35,7 @@ cp -R shukatsu-radar/skills/shukatsu-radar <your-job-folder>/.claude/skills/   #
 
 Then open your job-hunting folder in Claude Code and say "find internships" (or 找实习 / インターン探して).
 
-Requirements: Claude Code with WebSearch/WebFetch, and Python 3.8+ (standard library only) for the helper scripts.
+Requirements: Claude Code with WebSearch/WebFetch, and Python 3.10+ (standard library only) for the helper scripts.
 
 ## Your workspace
 
